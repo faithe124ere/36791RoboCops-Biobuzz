@@ -18,8 +18,8 @@ public class Constants {
     //flywheel
     public static final double BASE_FLYWHEEL_RPM = 2200; //base reference rpm corresponds to around 2 tiles behind the hive
 
-    public static final double kS = 0;
-    //public static final double kV = 0;
+    public static final double kS = 0;//minimum voltage needed to overcome static friction
+    //public static final double kV = 0;//minimum velocity needed to overcome static friction
     public static final double kP = 0; //proportional
 
 }
