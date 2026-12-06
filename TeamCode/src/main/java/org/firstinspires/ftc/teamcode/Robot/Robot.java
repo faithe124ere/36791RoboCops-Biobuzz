@@ -1,4 +1,25 @@
 package org.firstinspires.ftc.teamcode.Robot;
 
+import com.qualcomm.robotcore.hardware.HardwareMap;
+
+import org.firstinspires.ftc.teamcode.Subsystems.Drivetrain;
+import org.firstinspires.ftc.teamcode.Subsystems.Flywheel;
+import org.firstinspires.ftc.teamcode.Subsystems.Intake;
+import org.firstinspires.ftc.teamcode.Subsystems.Stopper;
+import org.firstinspires.ftc.teamcode.Subsystems.Turret;
+
 public class Robot {
+    Drivetrain drivetrain;
+    Intake intake;
+    Flywheel flywheel;
+    Stopper stopper;
+    //Turret turret;
+
+    public Robot(HardwareMap hardwareMap) {
+        drivetrain = new Drivetrain(hardwareMap);
+        //intake = new Intake(hardwareMap);
+        flywheel = new Flywheel(hardwareMap);
+        stopper = new Stopper(hardwareMap);
+        //turret = new Turret(hardwareMap);
+    }
 }
