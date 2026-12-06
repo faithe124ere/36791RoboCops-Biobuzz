@@ -30,7 +30,7 @@ public class HardwareNames {
 
     //shooter
 
-    public static final String FLYWHEEL= "shooter_driver"; //temporary for the fixed angle shooter
+    public static final String FLYWHEEL = "shooter_driver"; //temporary for the fixed angle shooter
     public static final String SHOOTER_SPIN = "shooter_spin"; //same as shooter driver in terms of status
 
     public static final String SHOOTER_LEFTSPIN = "turret_left";
