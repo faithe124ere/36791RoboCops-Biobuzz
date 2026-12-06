@@ -10,7 +10,8 @@ public class Constants {
     public static final double OUTTAKE_SPEED = -0.5;
 
     //turret
-
+    public static final double GEAR_RATIO = 0.5;
+    public static final double FORWARD_POSITION_RIGHT_SERVO = 0.545;
 
     //stopper
     public static final double CLOSED_POSITION = 0.70;
