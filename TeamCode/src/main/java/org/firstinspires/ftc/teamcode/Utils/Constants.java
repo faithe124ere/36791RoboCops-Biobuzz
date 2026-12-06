@@ -10,7 +10,7 @@ public class Constants {
 
     //turret
 
-    //
+
     //stopper
     public static final double CLOSED_POSITION = 0.70;
     public static final double OPEN_POSITION = 0.90;
