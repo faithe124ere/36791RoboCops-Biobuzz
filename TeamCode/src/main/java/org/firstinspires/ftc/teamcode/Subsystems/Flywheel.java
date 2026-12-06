@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.Utils.HardwareNames;
 
 public class Flywheel {
     DcMotorEx flywheel;
-    private double TARGET_VELOCITY; //Temporary until we create interpolation
+    //private double TARGET_VELOCITY; //Temporary until we create interpolation
     public Flywheel(HardwareMap hardwareMap) {
         flywheel = hardwareMap.get(DcMotorEx.class, HardwareNames.FLYWHEEL);
     }
@@ -17,11 +17,11 @@ public class Flywheel {
         flywheel.setPower(0);
     }
 
-    public void spin() {
-        flywheel.setPower(Constants.kS + (Constants.kV * TARGET_VELOCITY) + (Constants.kP * (this.getERROR())));
+    public void spin(double TARGET_VELOCITY) {
+        flywheel.setPower(Constants.kS + (Constants.kV * TARGET_VELOCITY) + (Constants.kP * (this.getERROR(TARGET_VELOCITY))));
     }
 
-    public double getERROR() {
+    public double getERROR(double TARGET_VELOCITY) {
         return TARGET_VELOCITY - flywheel.getVelocity();
     }
 }

@@ -13,13 +13,13 @@ public class Robot {
     Intake intake;
     Flywheel flywheel;
     Stopper stopper;
-    //Turret turret;
+    Turret turret;
 
-    public Robot(HardwareMap hardwareMap) {
+    public Robot(HardwareMap hardwareMap, String ALLIANCE) {
         drivetrain = new Drivetrain(hardwareMap);
-        //intake = new Intake(hardwareMap);
+        intake = new Intake(hardwareMap);
         flywheel = new Flywheel(hardwareMap);
         stopper = new Stopper(hardwareMap);
-        //turret = new Turret(hardwareMap);
+        turret = new Turret(hardwareMap, ALLIANCE);
     }
 }
