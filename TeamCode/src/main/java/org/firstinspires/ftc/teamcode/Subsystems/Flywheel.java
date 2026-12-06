@@ -1,6 +1,27 @@
 package org.firstinspires.ftc.teamcode.Subsystems;
 
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+
+import org.firstinspires.ftc.teamcode.Utils.Constants;
+import org.firstinspires.ftc.teamcode.Utils.HardwareNames;
+
 public class Flywheel {
+    DcMotorEx flywheel;
+    private double TARGET_VELOCITY; //Temporary until we create interpolation
+    public Flywheel(HardwareMap hardwareMap) {
+        flywheel = hardwareMap.get(DcMotorEx.class, HardwareNames.FLYWHEEL);
+    }
 
+    public void stop() {
+        flywheel.setPower(0);
+    }
 
+    public void spin() {
+        flywheel.setPower(Constants.kS + (Constants.kV * TARGET_VELOCITY) + (Constants.kP * (this.getERROR())));
+    }
+
+    public double getERROR() {
+        return TARGET_VELOCITY - flywheel.getVelocity();
+    }
 }
