@@ -6,7 +6,8 @@ public class Constants {
 
 
     //intake
-
+    public static final double INTAKE_SPEED = 1;
+    public static final double OUTTAKE_SPEED = -0.5;
 
     //turret
 
@@ -26,5 +27,10 @@ public class Constants {
 
     //limelight
 
+    //Field constants
+    public static double[] BLUE_HIVE1 = {84, 48};
+    public static double[] BLUE_HIVE2 = {84, 96};
+    public static double[] RED_HIVE1 = {60, 48};
+    public static double[] RED_HIVE2 = {60, 96};
 }
 //
