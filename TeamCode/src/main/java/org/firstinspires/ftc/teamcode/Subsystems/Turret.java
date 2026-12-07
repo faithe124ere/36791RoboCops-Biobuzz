@@ -22,40 +22,40 @@ public class Turret {
         if(ALLIANCE.equals("BLUE")) {
             if(y <= 72) {
                 if (x <= Constants.BLUE_HIVE1[0]) {
-                    targetHeading = Math.atan(Math.abs(Constants.BLUE_HIVE1[1] - y) / Math.abs(Constants.BLUE_HIVE1[0] - x));
+                    targetHeading = Math.atan(Math.abs(Constants.BLUE_HIVE1[1] - y) / Math.abs(Constants.BLUE_HIVE1[0] - x)) * (180 / Math.PI);
                 }
                 else {
-                    targetHeading = 90 + (90 - Math.atan(Math.abs(Constants.BLUE_HIVE1[1] - y) / Math.abs(Constants.BLUE_HIVE1[0] - x)));
+                    targetHeading = 90 + (90 - Math.atan(Math.abs(Constants.BLUE_HIVE1[1] - y) / Math.abs(Constants.BLUE_HIVE1[0] - x)) * (180 / Math.PI));
                 }
             }
             else {
                 if (x <= Constants.BLUE_HIVE2[0]) {
-                    targetHeading = 180 + Math.atan(Math.abs(Constants.BLUE_HIVE2[1] - y) / Math.abs(Constants.BLUE_HIVE2[0] - x));
+                    targetHeading = 180 + Math.atan(Math.abs(Constants.BLUE_HIVE2[1] - y) / Math.abs(Constants.BLUE_HIVE2[0] - x)) * (180 / Math.PI);
                 }
                 else {
-                    targetHeading = 270 + (90 - Math.atan(Math.abs(Constants.BLUE_HIVE2[1] - y) / Math.abs(Constants.BLUE_HIVE2[0] - x)));
+                    targetHeading = 270 + (90 - Math.atan(Math.abs(Constants.BLUE_HIVE2[1] - y) / Math.abs(Constants.BLUE_HIVE2[0] - x)) * (180 / Math.PI));
                 }
             }
         }
         else {
             if(y <= 72) {
                 if (x <= Constants.RED_HIVE1[0]) {
-                    targetHeading = Math.atan(Math.abs(Constants.RED_HIVE1[1] - y) / Math.abs(Constants.RED_HIVE1[0] - x));
+                    targetHeading = Math.atan(Math.abs(Constants.RED_HIVE1[1] - y) / Math.abs(Constants.RED_HIVE1[0] - x)) * (180 / Math.PI);
                 }
                 else {
-                    targetHeading = 90 + (90 - Math.atan(Math.abs(Constants.RED_HIVE1[1] - y) / Math.abs(Constants.RED_HIVE1[0] - x)));
+                    targetHeading = 90 + (90 - Math.atan(Math.abs(Constants.RED_HIVE1[1] - y) / Math.abs(Constants.RED_HIVE1[0] - x)) * (180 / Math.PI));
                 }
             }
             else {
                 if (x <= Constants.RED_HIVE2[0]) {
-                    targetHeading = 180 + Math.atan(Math.abs(Constants.RED_HIVE2[1] - y) / Math.abs(Constants.RED_HIVE2[0] - x));
+                    targetHeading = 180 + Math.atan(Math.abs(Constants.RED_HIVE2[1] - y) / Math.abs(Constants.RED_HIVE2[0] - x)) * (180 / Math.PI);
                 }
                 else {
-                    targetHeading = 270 + (90 - Math.atan(Math.abs(Constants.RED_HIVE2[1] - y) / Math.abs(Constants.RED_HIVE2[0] - x)));
+                    targetHeading = 270 + (90 - Math.atan(Math.abs(Constants.RED_HIVE2[1] - y) / Math.abs(Constants.RED_HIVE2[0] - x)) * (180 / Math.PI));
                 }
             }
         }
-        return targetHeading * (180 / Math.PI);
+        return targetHeading;
     }
 
     public void track(double x, double y, double heading) {

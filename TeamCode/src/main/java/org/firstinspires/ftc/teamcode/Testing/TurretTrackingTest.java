@@ -27,7 +27,7 @@ public class TurretTrackingTest extends LinearOpMode {
         waitForStart();
 
         while(opModeIsActive()){
-            turret.track(follower.pose().x(), follower.pose().y(), follower.pose().heading());
+            turret.track(follower.pose().x(), follower.pose().y(), follower.pose().heading()*(180/Math.PI));
 
             telemetry.addData("x", follower.pose().x());
             telemetry.addData("y", follower.pose().y());
