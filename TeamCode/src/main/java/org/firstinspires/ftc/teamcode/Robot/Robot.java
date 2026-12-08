@@ -9,11 +9,11 @@ import org.firstinspires.ftc.teamcode.Subsystems.Stopper;
 import org.firstinspires.ftc.teamcode.Subsystems.Turret;
 
 public class Robot {
-    Drivetrain drivetrain;
-    Intake intake;
-    Flywheel flywheel;
-    Stopper stopper;
-    Turret turret;
+    public Drivetrain drivetrain;
+    public Intake intake;
+    public Flywheel flywheel;
+    public Stopper stopper;
+    public Turret turret;
 
     public Robot(HardwareMap hardwareMap, String ALLIANCE) {
         drivetrain = new Drivetrain(hardwareMap);
