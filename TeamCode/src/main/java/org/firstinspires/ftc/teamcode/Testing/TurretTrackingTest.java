@@ -21,18 +21,18 @@ public class TurretTrackingTest extends LinearOpMode {
         turret = new Turret(hardwareMap, "BLUE");
         follower = Constants.create(hardwareMap);
         PoseFactory p = PoseFactory.degrees();
-        Pose startPose = p.of(0,0,90);
+        Pose startPose = p.of(8,8,90);
         follower.setPose(startPose);
         follower.update();
         waitForStart();
 
         while(opModeIsActive()){
-            turret.track(follower.pose().x() * -1, follower.pose().y() * -1, follower.pose().heading()*(180/Math.PI));
+            turret.track(follower.pose().x(), follower.pose().y(), follower.pose().heading()*(180/Math.PI));
 
-            telemetry.addData("x", follower.pose().x() * -1);
-            telemetry.addData("y", follower.pose().y() * -1);
+            telemetry.addData("x", follower.pose().x());
+            telemetry.addData("y", follower.pose().y());
             telemetry.addData("hdg", follower.pose().heading() * (180/Math.PI));
-            telemetry.addData("target hdg", turret.getTargetHeading(follower.pose().x()*-1,follower.pose().y()*-1));
+            telemetry.addData("target hdg", turret.getTargetHeading(follower.pose().x(),follower.pose().y()));
             telemetry.update();
             follower.update();
         }
