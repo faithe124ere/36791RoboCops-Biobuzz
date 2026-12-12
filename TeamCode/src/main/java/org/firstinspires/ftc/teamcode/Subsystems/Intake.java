@@ -20,12 +20,17 @@ public class Intake {
     }
 
     public void in(){
-        intake_left.setPower(Constants.INTAKE_SPEED);
+        intake_left.setPower(-Constants.INTAKE_SPEED);
         intake_right.setPower(Constants.INTAKE_SPEED);
     }
     public void out(){
-        intake_left.setPower(Constants.OUTTAKE_SPEED);
+        intake_left.setPower(-Constants.OUTTAKE_SPEED);
         intake_right.setPower(Constants.OUTTAKE_SPEED);
+    }
+
+    public void stop(){
+        intake_left.setPower(0);
+        intake_right.setPower(0);
     }
 
 }
