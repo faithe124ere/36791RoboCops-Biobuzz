@@ -15,7 +15,7 @@ public class Robot {
     public Stopper stopper;
     public Turret turret;
 
-    public Robot(HardwareMap hardwareMap, String ALLIANCE, int xInit, int yInit, int hdgInit) {
+    public Robot(HardwareMap hardwareMap, String ALLIANCE, int xInit, int yInit, int hdgInit) { //why are these ints?
         drivetrain = new Drivetrain(hardwareMap, xInit, yInit, hdgInit);
         intake = new Intake(hardwareMap);
         flywheel = new Flywheel(hardwareMap);
