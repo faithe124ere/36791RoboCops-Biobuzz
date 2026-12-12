@@ -26,7 +26,16 @@ public class TeleOpBase extends LinearOpMode {
         follower.setPose(RobotMidMatchInfo.currentPose);
 
         follower.update();
-        robot = new Robot(hardwareMap, RobotMidMatchInfo.alliance,(int)(follower.pose().x()),(int)(follower.pose().y()),(int)(follower.pose().heading())); //if robot class changes to doubles remove casting to int
+
+
+        robot = new Robot(hardwareMap,
+                RobotMidMatchInfo.alliance,
+                (int)(follower.pose().x()),
+                (int)(follower.pose().y()),
+                (int)(follower.pose().heading())
+        ); //if robot class changes to doubles remove casting to int
+
+
         boolean fieldCentric = RobotMidMatchInfo.autoWasCompleted;
 
 
