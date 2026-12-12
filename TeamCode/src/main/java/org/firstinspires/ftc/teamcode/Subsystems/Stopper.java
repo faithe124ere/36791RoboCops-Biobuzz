@@ -7,7 +7,7 @@ import org.firstinspires.ftc.teamcode.Utils.Constants;
 import org.firstinspires.ftc.teamcode.Utils.HardwareNames;
 
 public class Stopper {
-    private Servo stopper;
+    public Servo stopper;
     public Stopper(HardwareMap hardwareMap){
         stopper = hardwareMap.get(Servo.class, HardwareNames.STOPPER);
     }

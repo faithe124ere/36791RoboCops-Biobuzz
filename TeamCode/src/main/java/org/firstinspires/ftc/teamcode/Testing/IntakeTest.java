@@ -19,7 +19,7 @@ public class IntakeTest extends LinearOpMode {
             else if (gamepad1.left_bumper)
                 intake.out();
             else
-                intake.stop();
+                intake.stop();//
         }
     }
 }

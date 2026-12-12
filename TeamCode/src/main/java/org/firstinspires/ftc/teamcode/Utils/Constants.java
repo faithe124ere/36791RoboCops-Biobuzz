@@ -14,8 +14,8 @@ public class Constants {
     public static final double FORWARD_POSITION_RIGHT_SERVO = 0.545;
 
     //stopper
-    public static final double CLOSED_POSITION = 0.70;
-    public static final double OPEN_POSITION = 0.90;
+    public static final double CLOSED_POSITION = 0.50;
+    public static final double OPEN_POSITION = 0.70;
 
     //flywheel
     //public static final double BASE_FLYWHEEL_RPM = 2200; //base reference rpm corresponds to around 2 tiles behind the hive
