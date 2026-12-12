@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.Subsystems;
 import org.firstinspires.ftc.teamcode.Utils.Constants;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareDevice;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -17,6 +18,9 @@ public class Intake {
     public Intake(HardwareMap hardwareMap){
         intake_left = hardwareMap.get(DcMotor.class, HardwareNames.INTAKE_LEFT);
         intake_right = hardwareMap.get(DcMotor.class, HardwareNames.INTAKE_RIGHT);
+
+        intake_left.setDirection(DcMotorSimple.Direction.REVERSE);
+        intake_right.setDirection(DcMotorSimple.Direction.FORWARD);
     }
 
     public void in(){
@@ -27,5 +31,12 @@ public class Intake {
         intake_left.setPower(Constants.OUTTAKE_SPEED);
         intake_right.setPower(Constants.OUTTAKE_SPEED);
     }
+    public void stop(){
+        intake_left.setPower(0);
+        intake_right.setPower(0);
+    }
 
+    public double getIntakeSpeed(){
+        return intake_right.getPower();
+    }
 }
