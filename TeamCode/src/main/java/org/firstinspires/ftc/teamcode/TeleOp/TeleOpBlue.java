@@ -9,9 +9,9 @@ import org.firstinspires.ftc.teamcode.Robot.Robot;
 public class TeleOpBlue extends LinearOpMode {
     Robot robot;
     final String ALLIANCE = "BLUE";
-    double xInit;
-    double yInit;
-    double hdgInit;
+    double xInit = 8;
+    double yInit = 8;
+    double hdgInit = 90;
     @Override
     public void runOpMode() {
         robot = new Robot(hardwareMap, ALLIANCE, xInit, yInit, hdgInit);
