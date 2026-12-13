@@ -12,8 +12,13 @@ import org.firstinspires.ftc.teamcode.Utils.HardwareNames;
 public class ShooterTest extends LinearOpMode {
     Flywheel flywheel;
     DcMotorEx counterRollers;
-    double flywheelPower = 0.5;
-    double counterRollerPower = 0.5;
+    double TARGET_VELOCITY = 2400;
+    double kP = 0.005;
+    double counterRollerPower = 0;
+    double counterRollerkS = 0.0653;
+    double counterRollerkV = 0.00015;
+    double counterRollerkP = 0.0005;
+    double target_velocity_counters = 4000;//3600 goal
     Intake intake;
     @Override
     public void runOpMode() {
@@ -24,37 +29,49 @@ public class ShooterTest extends LinearOpMode {
 
         while(opModeIsActive()) {
             if(gamepad1.dpad_up) {
-                flywheelPower += 0.01;
-                sleep(200);
+                TARGET_VELOCITY += 50;
+                sleep(100);
             }
             else if (gamepad1.dpad_down) {
-                flywheelPower -= 0.01;
-                sleep(200);
+                TARGET_VELOCITY -= 50;
+                sleep(100);
+            }
+
+            if(gamepad1.left_trigger_pressed) {
+                kP += 0.00001;
+                sleep(100);
+            }
+            else if (gamepad1.left_bumper) {
+                kP -= 0.00001;
+                sleep(100);
             }
 
             if(gamepad1.dpad_right) {
-                counterRollerPower += 0.01;
-                sleep(200);
+                target_velocity_counters += 50;
+                sleep(100);
             }
             else if(gamepad1.dpad_left) {
-                counterRollerPower -= 0.01;
-                sleep(200);
+                target_velocity_counters -= 50;
+                sleep(100);
             }
 
             if(gamepad1.right_bumper)
                 intake.in();
-            else if (gamepad1.left_bumper)
-                intake.out();
+            //else if (gamepad1.left_bumper)
+            //    intake.out();
             else
                 intake.stop();
 
-            flywheel.spin(flywheelPower);
-            counterRollers.setPower(counterRollerPower);
+            flywheel.spin(TARGET_VELOCITY, kP);
+            counterRollers.setPower(counterRollerkS + counterRollerkV * target_velocity_counters);// + counterRollerkP * (target_velocity_counters - counterRollers.getVelocity() * 60 / 28));
 
-            telemetry.addData("Flywheel Power: ", flywheelPower);
-            telemetry.addData("Counterroller Power: ", counterRollerPower);
-            telemetry.addData("Flywheel Velocity: ", (flywheel.flywheel.getVelocity()*60)/28.2f);
-            telemetry.addData("CounterRoller Velocity: ", (counterRollers.getVelocity()*60)/28.2f);
+            telemetry.addData("Flywhee" +
+                    "l TARGET_VELOCITY: ", TARGET_VELOCITY);
+            telemetry.addData("Counter target velocity: ", target_velocity_counters);
+            telemetry.addData("Flywheel Velocity: ", (flywheel.flywheel.getVelocity()*60)/28);
+            telemetry.addData("CounterRoller Velocity: ", (counterRollers.getVelocity()*60)/28);
+            telemetry.addData("kP: ", String.format("%.5f", kP));
+            telemetry.addData("Error: ", (flywheel.getERROR(TARGET_VELOCITY)*60)/28);
             telemetry.update();
         }
 

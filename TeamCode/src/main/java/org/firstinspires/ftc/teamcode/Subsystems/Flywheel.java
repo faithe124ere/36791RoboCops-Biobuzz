@@ -17,12 +17,12 @@ public class Flywheel {
         flywheel.setPower(0);
     }
 
-    public void spin(double TARGET_VELOCITY) {
-        //flywheel.setPower(Constants.kS + (Constants.kV * TARGET_VELOCITY) + (Constants.kP * (this.getERROR(TARGET_VELOCITY))));
-        flywheel.setPower(TARGET_VELOCITY);
+    public void spin(double TARGET_VELOCITY, double kP) {
+        flywheel.setPower(Constants.kS + (Constants.kV * TARGET_VELOCITY) + (kP * (this.getERROR(TARGET_VELOCITY))));
+        //flywheel.setPower(TARGET_VELOCITY);
     }
 
     public double getERROR(double TARGET_VELOCITY) {
-        return TARGET_VELOCITY - flywheel.getVelocity();
+        return TARGET_VELOCITY - (flywheel.getVelocity()*60)/28;
     }
 }
