@@ -10,9 +10,9 @@ import org.firstinspires.ftc.teamcode.Robot.RobotMidMatchInfo;
 public class TeleOpRose extends LinearOpMode {
     Robot robot;
     final String ALLIANCE = "RED";
-    double xInit = RobotMidMatchInfo.currentPose.x();
-    double yInit = RobotMidMatchInfo.currentPose.y();
-    double hdgInit = RobotMidMatchInfo.currentPose.heading();
+    double xInit = 8;
+    double yInit = 8;
+    double hdgInit = 90;
     @Override
     public void runOpMode() {
         robot = new Robot(hardwareMap, ALLIANCE, xInit, yInit, hdgInit);
