@@ -1,0 +1,24 @@
+package org.firstinspires.ftc.teamcode.TeleOp;
+
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.Robot.Robot;
+
+@TeleOp(name="TeleOpBlue", group="Teleop")
+public class TeleOpBlue extends LinearOpMode {
+    Robot robot;
+    final String ALLIANCE = "BLUE";
+    double xInit;
+    double yInit;
+    double hdgInit;
+    @Override
+    public void runOpMode() {
+        robot = new Robot(hardwareMap, ALLIANCE, xInit, yInit, hdgInit);
+        waitForStart();
+
+        while(opModeIsActive()) {
+            robot.teleOpController(gamepad1);
+        }
+    }
+}

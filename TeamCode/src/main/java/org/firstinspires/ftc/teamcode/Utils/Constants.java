@@ -25,8 +25,9 @@ public class Constants {
     public static final double kP = 0.005; //proportional
 
     public static final double ckS = 0.0653;
-    public static final double ckV = 0.00015;
+    public static final double ckV = 0.000150350323232;
     public static final double ckP = 0.0005;
+    public static final double counterTarget = 4000;
     //descorer
 
     //limelight

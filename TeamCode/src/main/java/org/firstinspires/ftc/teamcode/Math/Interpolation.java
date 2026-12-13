@@ -29,6 +29,7 @@ public class Interpolation {
     }
 
     public double getTargetVelocity(double x, double y) {
-        return getDistToHive(x, y); //Find equation for velocity vs distance (to hive) using a data table and testing
+        //return getDistToHive(x, y); //Find equation for velocity vs distance (to hive) using a data table and testing
+        return 2400; // temporary until interpolation equation
     }
 }
