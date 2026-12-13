@@ -60,6 +60,7 @@ public class Robot {
             intake.stop();
 
         if(gamepad1.right_trigger_pressed)
+
             stopper.open();
         else
             stopper.close();
