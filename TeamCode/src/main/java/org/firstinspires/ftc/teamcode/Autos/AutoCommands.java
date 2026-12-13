@@ -35,7 +35,7 @@ public class AutoCommands {
     }
     public Command shoot(){
         return sequential(
-                instant(() -> intake()),
+                instant(() -> robot.intake.in()),
                 waitMs(400),
                 instant(() -> robot.stopper.open())
         );
