@@ -1,11 +1,12 @@
 package org.firstinspires.ftc.teamcode.Testing;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 
-@TeleOp(name="IntakeTest", group="TeleOp")
+@Disabled
 public class IntakeTest extends LinearOpMode {
     Intake intake;
     @Override

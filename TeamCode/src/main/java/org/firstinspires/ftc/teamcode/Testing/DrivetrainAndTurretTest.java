@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Testing;
 
 import com.pedropathing.drivetrain.DrivePowers;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -9,7 +10,7 @@ import com.pedropathing.follower.ManualDrive;
 import org.firstinspires.ftc.teamcode.Subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.Subsystems.Turret;
 
-@TeleOp(name="DrivetrainAndTurretTest", group="Teleop")
+@Disabled
 public class DrivetrainAndTurretTest extends LinearOpMode {
     Drivetrain drivetrain;
     Turret turret;
