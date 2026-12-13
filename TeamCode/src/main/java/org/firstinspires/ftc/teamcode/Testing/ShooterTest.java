@@ -62,7 +62,7 @@ public class ShooterTest extends LinearOpMode {
             else
                 intake.stop();
 
-            flywheel.spin(TARGET_VELOCITY, kP);
+            flywheel.spin(TARGET_VELOCITY);
             counterRollers.setPower(counterRollerkS + counterRollerkV * target_velocity_counters);// + counterRollerkP * (target_velocity_counters - counterRollers.getVelocity() * 60 / 28));
 
             telemetry.addData("Flywhee" +
