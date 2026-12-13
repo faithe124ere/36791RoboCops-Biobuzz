@@ -12,8 +12,6 @@ public class Intake {
     DcMotor intake_left;
     DcMotor intake_right;
 
-
-
     public Intake(HardwareMap hardwareMap){
         intake_left = hardwareMap.get(DcMotor.class, HardwareNames.INTAKE_LEFT);
         intake_right = hardwareMap.get(DcMotor.class, HardwareNames.INTAKE_RIGHT);
@@ -32,5 +30,4 @@ public class Intake {
         intake_left.setPower(0);
         intake_right.setPower(0);
     }
-//
 }
