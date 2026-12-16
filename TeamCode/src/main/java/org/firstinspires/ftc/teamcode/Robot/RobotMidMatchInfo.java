@@ -9,6 +9,6 @@ public class RobotMidMatchInfo {
     public static Pose currentPose = new Pose(0,0,0);
     public static String alliance = "";
     public static double turretPosition = 0.0;
-    public static boolean autoWasCompleted = false; //this is a flag to check if auto is completed. If not, certain teleop features are disabled and a rumble/msg on driver hub will be displayed
+    public static boolean autoWasCompleted = false; //this is a flag to check if new pose was delivered (loop completed) and if not, certain features are disabled to prevent erroneous behavior
 }
 //
