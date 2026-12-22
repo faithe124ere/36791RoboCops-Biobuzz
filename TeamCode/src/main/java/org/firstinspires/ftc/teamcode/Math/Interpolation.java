@@ -6,9 +6,14 @@ import org.firstinspires.ftc.teamcode.Utils.Constants;
 public class Interpolation {
     private final String ALLIANCE;
     private final TreeMap<Double, Double> table = new TreeMap<>();
+    private final TreeMap<Double, Double> counterTable = new TreeMap<>();
 
     public void add(double input, double output){
         table.put(input,output);
+    }
+
+    public void addCounter(double input, double output){
+        counterTable.put(input,output);
     }
 
     public double get(double input) //input should be distance from hive, returns output AKA target
@@ -23,6 +28,19 @@ public class Interpolation {
 
         double ratio = (input-lower.getKey()) / (upper.getKey()- lower.getKey());
         return lower.getValue() + ratio * (upper.getValue() - lower.getValue());
+    }
+
+    public double getCounter(double input){
+        if(counterTable.containsKey(input)) return table.get(input);
+        Map.Entry<Double,Double> lower = counterTable.floorEntry(input);
+        Map.Entry<Double,Double> upper = table.ceilingEntry(input);
+
+        if(lower == null) return upper.getValue();
+        if(upper == null) return lower.getValue();
+
+        double ratio = (input-lower.getKey()) / (upper.getKey() - lower.getKey());
+        return lower.getValue() + ratio * (upper.getValue() - lower.getValue());
+
     }
 
     public Interpolation(String ALLIANCE) {
@@ -52,5 +70,9 @@ public class Interpolation {
         //return getDistToHive(x, y); //Find equation for velocity vs distance (to hive) using a data table and testing
         double dist = getDistToHive(x,y);
         return get(dist); // temporary until interpolation equation
+    }
+
+    public double getCounterTargetVelocity(double x, double y){
+        return getCounter(getDistToHive(x,y));
     }
 }
