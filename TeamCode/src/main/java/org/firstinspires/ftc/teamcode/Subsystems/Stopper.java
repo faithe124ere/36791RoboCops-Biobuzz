@@ -11,9 +11,6 @@ public class Stopper {
     public Stopper(HardwareMap hardwareMap){
         stopper = hardwareMap.get(Servo.class, HardwareNames.STOPPER);
     }
-
-
-    //behavior
     public void open(){
         stopper.setPosition(Constants.OPEN_POSITION);
     }

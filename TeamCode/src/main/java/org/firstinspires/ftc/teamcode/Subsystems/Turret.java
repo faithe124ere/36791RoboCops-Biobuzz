@@ -8,12 +8,11 @@ import org.firstinspires.ftc.teamcode.Utils.HardwareNames;
 
 public class Turret {
     private Servo TURRET_RIGHT;
-    //private Servo TURRET_LEFT;
+
     private final String ALLIANCE;
 
     public Turret(HardwareMap hardwareMap, String ALLIANCE){
         TURRET_RIGHT = hardwareMap.get(Servo.class, HardwareNames.TURRET_RIGHT);
-        //TURRET_LEFT = hardwareMap.get(Servo.class, HardwareNames.TURRET_LEFT);
         this.ALLIANCE = ALLIANCE;
     }
 
@@ -37,16 +36,9 @@ public class Turret {
         }
         return targetHeading * (180/Math.PI);
     }
-
     public void track(double x, double y, double heading) {
         double relative = getTargetHeading(x, y) - heading;
-        relative = relative - 360 * Math.round(relative / 360); //wrapping
+        relative = relative - 360 * Math.round(relative / 360);
         TURRET_RIGHT.setPosition(Constants.FORWARD_POSITION_RIGHT_SERVO + 2*(relative)/360);
-        //if(getTargetHeading(x, y) >= 0) {
-            //TURRET_RIGHT.setPosition(Constants.FORWARD_POSITION_RIGHT_SERVO + 2*(getTargetHeading(x, y) - heading)/360);
-        //}
-        //else {
-            //TURRET_RIGHT.setPosition(Constants.FORWARD_POSITION_RIGHT_SERVO + 2*(getTargetHeading(x, y) - heading + 180)/360);
-        //}
     }
 }
