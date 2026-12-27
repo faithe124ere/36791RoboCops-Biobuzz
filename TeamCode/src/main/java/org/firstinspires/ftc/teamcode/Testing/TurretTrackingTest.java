@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.Robot.Robot;
 import org.firstinspires.ftc.teamcode.Subsystems.Turret;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Disabled
+@TeleOp
 public class TurretTrackingTest extends LinearOpMode {
     Turret turret;
 

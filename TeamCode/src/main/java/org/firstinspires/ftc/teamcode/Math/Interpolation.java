@@ -5,8 +5,10 @@ import org.firstinspires.ftc.teamcode.Utils.Constants;
 
 public class Interpolation {
     private final String ALLIANCE;
-    private final TreeMap<Double, Double> table = new TreeMap<>();
-    private final TreeMap<Double, Double> counterTable = new TreeMap<>();
+    private final TreeMap<Double, Double> table = new TreeMap<>(Map.of(12.0,2400.0,14.0,2600.0));//add values later with Map.of()
+    private final TreeMap<Double, Double> counterTable = new TreeMap<>();//add values later with Map.of()
+
+
 
     public void add(double input, double output){
         table.put(input,output);

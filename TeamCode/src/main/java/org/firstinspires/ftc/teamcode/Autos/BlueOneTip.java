@@ -57,7 +57,7 @@ public class BlueOneTip extends OpMode {
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
         }
 
-
+        Scheduler.reset();
         powerControl = new Interpolation("BLUE");
         follower = Constants.create(hardwareMap);
         p = PoseFactory.degrees();
@@ -66,6 +66,8 @@ public class BlueOneTip extends OpMode {
         follower.update();
         TARGET_VELOCITY_FLYWHEEL = powerControl.getTargetVelocity(follower.pose().x(), follower.pose().y());//interpolation for flywheel
         robot = new Robot(hardwareMap, "BLUE", follower.pose().x(), follower.pose().y(), follower.pose().heading());
+        autoCommands = new AutoCommands(robot,follower);
+        autoPaths = new AutoPaths(follower, p);
 
     }
     @Override
@@ -77,7 +79,7 @@ public class BlueOneTip extends OpMode {
     @Override
     public void loop(){
 
-
+        follower.update();
         telemetry.addData("X", follower.pose().x());
         telemetry.addData("Y", follower.pose().y());
         telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
@@ -85,9 +87,9 @@ public class BlueOneTip extends OpMode {
         currentPose = new Pose(follower.pose().x(),follower.pose().y(),follower.pose().heading());
         RobotMidMatchInfo.currentPose = currentPose;
         RobotMidMatchInfo.autoWasCompleted =  true;
-        Scheduler.execute();
-        follower.update();
         telemetry.update();
+        Scheduler.execute();
+
     }
 
 }
