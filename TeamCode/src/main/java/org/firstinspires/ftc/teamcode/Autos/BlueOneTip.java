@@ -1,4 +1,5 @@
 package org.firstinspires.ftc.teamcode.Autos;
+
 import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.instant;
@@ -36,7 +37,6 @@ public class BlueOneTip extends OpMode {
     double TARGET_VELOCITY_FLYWHEEL;
     Interpolation powerControl;
 
-
     private Command AutoRoutine(){
         return sequential(
                 autoCommands.shoot(),
@@ -49,14 +49,10 @@ public class BlueOneTip extends OpMode {
 
     @Override
     public void init(){
-
-
-
         List<LynxModule> allHubs = hardwareMap.getAll(LynxModule.class);
         for (LynxModule hub : allHubs) {
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
         }
-
 
         powerControl = new Interpolation("BLUE");
         follower = Constants.create(hardwareMap);
@@ -64,19 +60,19 @@ public class BlueOneTip extends OpMode {
         Pose tempStart = p.of(84.7,126.8,270);
         follower.setPose(tempStart);
         follower.update();
-        TARGET_VELOCITY_FLYWHEEL = powerControl.getTargetVelocity(follower.pose().x(), follower.pose().y());//interpolation for flywheel
+        TARGET_VELOCITY_FLYWHEEL = powerControl.getTargetVelocity(follower.pose().x(), follower.pose().y(), follower.pose().heading());
         robot = new Robot(hardwareMap, "BLUE", follower.pose().x(), follower.pose().y(), follower.pose().heading());
-
     }
+
     @Override
     public void start(){
-        robot.flywheel.spin(TARGET_VELOCITY_FLYWHEEL); //change if needed
-        robot.counterrollers.spin(4000); //old tuned value
         schedule(AutoRoutine());
     }
+
     @Override
     public void loop(){
-
+        robot.flywheel.spin(TARGET_VELOCITY_FLYWHEEL);
+        robot.counterrollers.run(robot.flywheel.voltageScale());
 
         telemetry.addData("X", follower.pose().x());
         telemetry.addData("Y", follower.pose().y());
@@ -89,5 +85,4 @@ public class BlueOneTip extends OpMode {
         follower.update();
         telemetry.update();
     }
-
 }

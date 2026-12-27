@@ -12,7 +12,6 @@ import org.firstinspires.ftc.teamcode.Subsystems.Flywheel;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.Stopper;
 import org.firstinspires.ftc.teamcode.Subsystems.Turret;
-import org.firstinspires.ftc.teamcode.Utils.Constants;
 
 public class Robot {
     public Drivetrain drivetrain;
@@ -60,12 +59,11 @@ public class Robot {
             intake.stop();
 
         if(gamepad1.right_trigger_pressed)
-
             stopper.open();
         else
             stopper.close();
 
-        flywheel.spin(interpolation.getTargetVelocity(drivetrain.getX(), drivetrain.getY()));
-        counterrollers.spin(Constants.counterTarget);
+        flywheel.spin(interpolation.getTargetVelocity(drivetrain.getX(), drivetrain.getY(), drivetrain.follower.pose().heading()));
+        counterrollers.run(flywheel.voltageScale());
     }
 }
