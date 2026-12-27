@@ -12,6 +12,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.Flywheel;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.Stopper;
 import org.firstinspires.ftc.teamcode.Subsystems.Turret;
+import org.firstinspires.ftc.teamcode.Utils.Constants;
 
 public class Robot {
     public Drivetrain drivetrain;
@@ -22,6 +23,9 @@ public class Robot {
     public Counterrollers counterrollers;
     public Interpolation interpolation;
     private double fieldCentricOffset;
+    private boolean shooting = false;
+    private boolean feeding = false;
+    private long phaseStartNs;
 
     public Robot(HardwareMap hardwareMap, String ALLIANCE, double xInit, double yInit, double hdgInit) {
         drivetrain = new Drivetrain(hardwareMap, xInit, yInit, hdgInit);
@@ -51,19 +55,49 @@ public class Robot {
 
         turret.track(drivetrain.getX(), drivetrain.getY(), drivetrain.getHeading());
 
-        if(gamepad1.right_bumper || gamepad1.right_trigger_pressed)
+        if(gamepad1.right_trigger_pressed)
+            shoot();
+        else if(gamepad1.right_bumper)
             intake.in();
         else if (gamepad1.left_bumper)
             intake.out();
         else
             intake.stop();
 
-        if(gamepad1.right_trigger_pressed)
-            stopper.open();
-        else
+        if(!gamepad1.right_trigger_pressed) {
+            shooting = false;
             stopper.close();
+        }
 
         flywheel.spin(interpolation.getTargetVelocity(drivetrain.getX(), drivetrain.getY(), drivetrain.follower.pose().heading()));
         counterrollers.run(flywheel.voltageScale());
+    }
+
+    private void shoot() {
+        long now = System.nanoTime();
+        if(!shooting) {
+            shooting = true;
+            feeding = false;
+            phaseStartNs = now;
+        }
+        double elapsed = (now - phaseStartNs) * 1e-9;
+
+        if(!feeding) {
+            boolean aimed = flywheel.ready() && turret.settled();
+            if(!aimed && elapsed < Constants.READY_MAX_WAIT_SECONDS) {
+                intake.stop();
+                stopper.close();
+                return;
+            }
+            feeding = true;
+            phaseStartNs = now;
+            elapsed = 0;
+        }
+
+        intake.in();
+        if(elapsed >= Constants.INTAKE_LEAD_SECONDS)
+            stopper.open();
+        else
+            stopper.close();
     }
 }

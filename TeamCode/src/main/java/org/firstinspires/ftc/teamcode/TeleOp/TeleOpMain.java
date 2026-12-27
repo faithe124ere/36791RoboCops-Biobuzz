@@ -15,8 +15,7 @@ public class TeleOpMain extends LinearOpMode {
     String ALLIANCE = RobotMidMatchInfo.alliance;
     double xInit = RobotMidMatchInfo.currentPose.x();
     double yInit = RobotMidMatchInfo.currentPose.y();
-    double hdgInit = RobotMidMatchInfo.currentPose.heading();
-
+    double hdgInit = Math.toDegrees(RobotMidMatchInfo.currentPose.heading());
 
     @Override
     public void runOpMode() {
@@ -26,7 +25,6 @@ public class TeleOpMain extends LinearOpMode {
         for (LynxModule hub : allHubs) {
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
         }
-
 
         waitForStart();
 

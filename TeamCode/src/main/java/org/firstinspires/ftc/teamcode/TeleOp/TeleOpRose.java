@@ -13,7 +13,7 @@ import java.util.List;
 public class TeleOpRose extends LinearOpMode {
     Robot robot;
     final String ALLIANCE = "RED";
-    double xInit = 8;
+    double xInit = 56;
     double yInit = 8;
     double hdgInit = 90;
     @Override

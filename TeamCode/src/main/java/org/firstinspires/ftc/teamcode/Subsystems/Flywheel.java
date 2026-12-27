@@ -17,6 +17,8 @@ public class Flywheel {
     private long lastVoltsNs;
     private double sentPower = 0;
     private long noMotionSinceNs = 0;
+    private long inBandSinceNs = 0;
+    private boolean ready = false;
 
     public Flywheel(HardwareMap hardwareMap) {
         flywheel = hardwareMap.get(DcMotorEx.class, HardwareNames.FLYWHEEL);
@@ -31,6 +33,8 @@ public class Flywheel {
     public void stop() {
         sentPower = 0;
         noMotionSinceNs = 0;
+        inBandSinceNs = 0;
+        ready = false;
         flywheel.setPower(0);
     }
 
@@ -42,7 +46,8 @@ public class Flywheel {
         double target = TARGET_VELOCITY * TICKS_PER_REV / 60.0;
         double velocity = Math.abs(flywheel.getVelocity());
         double power = voltageScale() * (Constants.kS + Constants.kV * target);
-        if (!encoderDead(velocity))
+        boolean dead = encoderDead(velocity);
+        if (!dead)
             power += Constants.kP * (target - velocity);
         power = Math.max(0, Math.min(1, power));
 
@@ -50,6 +55,25 @@ public class Flywheel {
             sentPower = power;
             flywheel.setPower(power);
         }
+        updateReady(target, velocity, dead);
+    }
+
+    public boolean ready() {
+        return ready;
+    }
+
+    private void updateReady(double target, double velocity, boolean dead) {
+        double band = (ready ? 0.06 : 0.04) * target;
+        if (dead || Math.abs(velocity - target) > band) {
+            ready = false;
+            inBandSinceNs = 0;
+            return;
+        }
+        long now = System.nanoTime();
+        if (inBandSinceNs == 0)
+            inBandSinceNs = now;
+        if (now - inBandSinceNs >= 100_000_000L)
+            ready = true;
     }
 
     public double voltageScale() {
