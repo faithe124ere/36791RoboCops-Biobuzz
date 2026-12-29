@@ -12,6 +12,10 @@ public class Turret
     private ServoImplEx TURRET_RIGHT;
 
     private final String ALLIANCE;
+    private double angle = 0;
+    private double sentPosition = -1;
+    private double lastTime = -1;
+    private boolean settled = false;
 
     public Turret(HardwareMap hardwareMap, String ALLIANCE)
     {
@@ -70,8 +74,44 @@ public class Turret
     {
         double relative = getTargetHeading(x, y, vx, vy) - heading;
         relative = relative - 360 * Math.round(relative / 360);
-        double position = Constants.FORWARD_POSITION_RIGHT_SERVO + relative / (Constants.TURRET_SERVO_RANGE * Constants.GEAR_RATIO);
-        position = Math.max(0.0, Math.min(1.0, position));
-        TURRET_RIGHT.setPosition(position);
+
+        double turretRange = Constants.TURRET_SERVO_RANGE * Constants.GEAR_RATIO;
+        double lowest = -Constants.FORWARD_POSITION_RIGHT_SERVO * turretRange;
+        double highest = (1 - Constants.FORWARD_POSITION_RIGHT_SERVO) * turretRange;
+        double target = Math.max(lowest, Math.min(highest, relative));
+
+        double now = System.nanoTime() / 1000000000.0;
+        double step = Constants.TURRET_DEGREES_PER_SECOND * Math.min(0.05, now - lastTime);
+
+        if (lastTime < 0)
+        {
+            angle = target;
+        }
+        else if (target > angle + step)
+        {
+            angle = angle + step;
+        }
+        else if (target < angle - step)
+        {
+            angle = angle - step;
+        }
+        else
+        {
+            angle = target;
+        }
+        lastTime = now;
+        settled = Math.abs(relative - angle) <= 1.5;
+
+        double position = Constants.FORWARD_POSITION_RIGHT_SERVO + angle / turretRange;
+        if (Math.abs(position - sentPosition) > 0.0005)
+        {
+            sentPosition = position;
+            TURRET_RIGHT.setPosition(position);
+        }
+    }
+
+    public boolean settled()
+    {
+        return settled;
     }
 }

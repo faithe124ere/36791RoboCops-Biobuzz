@@ -15,7 +15,8 @@ import org.firstinspires.ftc.teamcode.Subsystems.Stopper;
 import org.firstinspires.ftc.teamcode.Subsystems.Turret;
 import org.firstinspires.ftc.teamcode.Utils.Constants;
 
-public class Robot {
+public class Robot
+{
     public Drivetrain drivetrain;
     public Intake intake;
     public Flywheel flywheel;
@@ -28,7 +29,8 @@ public class Robot {
     private boolean feeding = false;
     private long phaseStartNs;
 
-    public Robot(HardwareMap hardwareMap, String ALLIANCE, double xInit, double yInit, double hdgInit) {
+    public Robot(HardwareMap hardwareMap, String ALLIANCE, double xInit, double yInit, double hdgInit)
+    {
         drivetrain = new Drivetrain(hardwareMap, xInit, yInit, hdgInit);
         intake = new Intake(hardwareMap);
         flywheel = new Flywheel(hardwareMap);
@@ -37,13 +39,14 @@ public class Robot {
         counterrollers = new Counterrollers(hardwareMap);
         interpolation = new Interpolation(ALLIANCE);
 
-        if(ALLIANCE.equals("BLUE"))
+        if (ALLIANCE.equals("BLUE"))
             fieldCentricOffset = Math.toRadians(180);
         else
             fieldCentricOffset = 0;
     }
 
-    public void teleOpController(Gamepad gamepad1) {
+    public void teleOpController(Gamepad gamepad1)
+    {
         DrivePowers powers = ManualDrive.fieldCentric(
                 -gamepad1.left_stick_y,
                 -gamepad1.left_stick_x,
@@ -58,16 +61,17 @@ public class Robot {
 
         turret.track(drivetrain.getX(), drivetrain.getY(), drivetrain.getHeading(), fieldVelocity.vx, fieldVelocity.vy);
 
-        if(gamepad1.right_trigger_pressed)
+        if (gamepad1.right_trigger_pressed)
             shoot();
-        else if(gamepad1.right_bumper)
+        else if (gamepad1.right_bumper)
             intake.in();
         else if (gamepad1.left_bumper)
             intake.out();
         else
             intake.stop();
 
-        if(!gamepad1.right_trigger_pressed) {
+        if (!gamepad1.right_trigger_pressed)
+        {
             shooting = false;
             stopper.close();
         }
@@ -76,18 +80,22 @@ public class Robot {
         counterrollers.run(flywheel.voltageScale());
     }
 
-    private void shoot() {
+    private void shoot()
+    {
         long now = System.nanoTime();
-        if(!shooting) {
+        if (!shooting)
+        {
             shooting = true;
             feeding = false;
             phaseStartNs = now;
         }
         double elapsed = (now - phaseStartNs) * 1e-9;
 
-        if(!feeding) {
-            boolean aimed = flywheel.ready();
-            if(!aimed && elapsed < Constants.READY_MAX_WAIT_SECONDS) {
+        if (!feeding)
+        {
+            boolean aimed = flywheel.ready() && turret.settled();
+            if (!aimed && elapsed < Constants.READY_MAX_WAIT_SECONDS)
+            {
                 intake.stop();
                 stopper.close();
                 return;
@@ -98,7 +106,7 @@ public class Robot {
         }
 
         intake.in();
-        if(elapsed >= Constants.INTAKE_LEAD_SECONDS)
+        if (elapsed >= Constants.INTAKE_LEAD_SECONDS)
             stopper.open();
         else
             stopper.close();
