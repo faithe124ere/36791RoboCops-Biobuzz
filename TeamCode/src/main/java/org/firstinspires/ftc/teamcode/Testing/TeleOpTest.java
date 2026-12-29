@@ -46,7 +46,7 @@ public class TeleOpTest extends LinearOpMode {
                     drivetrain.follower.pose().heading() + Math.toRadians(180) //(comment this out if on red side)
             );
 
-            turret.track(drivetrain.getX(), drivetrain.getY(), drivetrain.getHeading());
+            turret.track(drivetrain.getX(), drivetrain.getY(), drivetrain.getHeading(), 0, 0);
 
             if(gamepad1.right_bumper || gamepad1.right_trigger_pressed)
                 intake.in();
@@ -68,7 +68,7 @@ public class TeleOpTest extends LinearOpMode {
             telemetry.addData("y", drivetrain.getY());
             telemetry.addData("hdg", drivetrain.getHeading());
 
-            telemetry.addData("target hdg", turret.getTargetHeading(drivetrain.getX(), drivetrain.getY()));
+            telemetry.addData("target hdg", turret.getTargetHeading(drivetrain.getX(), drivetrain.getY(), 0, 0));
 
             telemetry.update();
 

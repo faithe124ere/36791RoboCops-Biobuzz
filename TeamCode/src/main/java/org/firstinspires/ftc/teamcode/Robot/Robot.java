@@ -56,7 +56,7 @@ public class Robot {
 
         Velocity fieldVelocity = drivetrain.follower.velocity();
 
-        turret.track(drivetrain.getX(), drivetrain.getY(), drivetrain.getHeading(), fieldVelocity.vx);
+        turret.track(drivetrain.getX(), drivetrain.getY(), drivetrain.getHeading(), fieldVelocity.vx, fieldVelocity.vy);
 
         if(gamepad1.right_trigger_pressed)
             shoot();

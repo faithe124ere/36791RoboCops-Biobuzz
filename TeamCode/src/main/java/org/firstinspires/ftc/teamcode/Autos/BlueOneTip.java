@@ -75,7 +75,7 @@ public class BlueOneTip extends OpMode {
 
     @Override
     public void loop(){
-        robot.turret.track(follower.pose().x(), follower.pose().y(), Math.toDegrees(follower.pose().heading()), follower.velocity().vx);
+        robot.turret.track(follower.pose().x(), follower.pose().y(), Math.toDegrees(follower.pose().heading()), follower.velocity().vx, follower.velocity().vy);
         robot.flywheel.spin(TARGET_VELOCITY_FLYWHEEL);
         robot.counterrollers.run(robot.flywheel.voltageScale());
 
