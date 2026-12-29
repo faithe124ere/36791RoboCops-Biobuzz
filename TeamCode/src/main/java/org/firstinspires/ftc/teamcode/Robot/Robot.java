@@ -4,6 +4,7 @@ import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.ManualDrive;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.pedropathing.math.Velocity;
 
 import org.firstinspires.ftc.teamcode.Math.Interpolation;
 import org.firstinspires.ftc.teamcode.Subsystems.Counterrollers;
@@ -53,7 +54,9 @@ public class Robot {
         ManualDrive.driveOrHold(drivetrain.follower, powers);
         drivetrain.updateFollower();
 
-        turret.track(drivetrain.getX(), drivetrain.getY(), drivetrain.getHeading());
+        Velocity fieldVelocity = drivetrain.follower.velocity();
+
+        turret.track(drivetrain.getX(), drivetrain.getY(), drivetrain.getHeading(), fieldVelocity.vx);
 
         if(gamepad1.right_trigger_pressed)
             shoot();
@@ -83,7 +86,7 @@ public class Robot {
         double elapsed = (now - phaseStartNs) * 1e-9;
 
         if(!feeding) {
-            boolean aimed = flywheel.ready() && turret.settled();
+            boolean aimed = flywheel.ready();
             if(!aimed && elapsed < Constants.READY_MAX_WAIT_SECONDS) {
                 intake.stop();
                 stopper.close();

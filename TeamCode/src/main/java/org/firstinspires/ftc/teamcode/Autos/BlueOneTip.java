@@ -40,7 +40,7 @@ public class BlueOneTip extends OpMode {
 
     private Command AutoRoutine(){
         return sequential(
-                race(waitUntil(() -> robot.flywheel.ready() && robot.turret.settled()), waitMs(2000)),
+                race(waitUntil(() -> robot.flywheel.ready()), waitMs(2000)),
                 autoCommands.shoot(),
                 waitMs(1500),
                 instant(() -> robot.stopper.close()),
@@ -75,7 +75,7 @@ public class BlueOneTip extends OpMode {
 
     @Override
     public void loop(){
-        robot.turret.track(follower.pose().x(), follower.pose().y(), Math.toDegrees(follower.pose().heading()));
+        robot.turret.track(follower.pose().x(), follower.pose().y(), Math.toDegrees(follower.pose().heading()), follower.velocity().vx);
         robot.flywheel.spin(TARGET_VELOCITY_FLYWHEEL);
         robot.counterrollers.run(robot.flywheel.voltageScale());
 
