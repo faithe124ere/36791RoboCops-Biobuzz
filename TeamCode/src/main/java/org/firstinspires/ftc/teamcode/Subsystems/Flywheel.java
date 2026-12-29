@@ -12,94 +12,129 @@ public class Flywheel {
     private static final double TICKS_PER_REV = 28.0;
 
     public DcMotorEx flywheel;
-    private final VoltageSensor battery;
+    private VoltageSensor battery;
+
     private double volts;
-    private long lastVoltsNs;
-    private double sentPower = 0;
-    private long noMotionSinceNs = 0;
-    private long inBandSinceNs = 0;
-    private boolean ready = false;
+    private double lastBatteryTime;
+    private double currentPower;
+
+    private boolean ready;
+    private boolean atSpeed;
+    private double atSpeedStartTime;
+
+    private boolean notMoving;
+    private double notMovingStartTime;
 
     public Flywheel(HardwareMap hardwareMap) {
         flywheel = hardwareMap.get(DcMotorEx.class, HardwareNames.FLYWHEEL);
         flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         flywheel.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        flywheel.setPower(0);
         battery = hardwareMap.voltageSensor.iterator().next();
         volts = battery.getVoltage();
-        lastVoltsNs = System.nanoTime();
+        lastBatteryTime = getSeconds();
+        stop();
     }
 
     public void stop() {
-        sentPower = 0;
-        noMotionSinceNs = 0;
-        inBandSinceNs = 0;
+        currentPower = 0;
         ready = false;
+        atSpeed = false;
+        notMoving = false;
         flywheel.setPower(0);
     }
 
-    public void spin(double TARGET_VELOCITY) {
-        if (TARGET_VELOCITY <= 0) {
+    public void spin(double targetRpm) {
+        if (targetRpm <= 0) {
             stop();
-            return;
-        }
-        double target = TARGET_VELOCITY * TICKS_PER_REV / 60.0;
-        double velocity = Math.abs(flywheel.getVelocity());
-        double power = voltageScale() * (Constants.kS + Constants.kV * target);
-        boolean dead = encoderDead(velocity);
-        if (!dead)
-            power += Constants.kP * (target - velocity);
-        power = Math.max(0, Math.min(1, power));
+        } else {
+            double target = targetRpm * TICKS_PER_REV / 60.0;
+            double velocity = Math.abs(flywheel.getVelocity());
+            double error = target - velocity;
+            boolean encoderDead = isEncoderDead(velocity);
 
-        if (Math.abs(power - sentPower) >= 0.002) {
-            sentPower = power;
-            flywheel.setPower(power);
+            double power = voltageScale() * (Constants.kS + Constants.kV * target);
+            if (!encoderDead) {
+                power = power + Constants.kP * error;
+            }
+            setMotorPower(limit(power, 0, 1));
+            updateReady(target, error, encoderDead);
         }
-        updateReady(target, velocity, dead);
     }
 
     public boolean ready() {
         return ready;
     }
 
-    private void updateReady(double target, double velocity, boolean dead) {
-        double band = (ready ? 0.06 : 0.04) * target;
-        if (dead || Math.abs(velocity - target) > band) {
-            ready = false;
-            inBandSinceNs = 0;
-            return;
-        }
-        long now = System.nanoTime();
-        if (inBandSinceNs == 0)
-            inBandSinceNs = now;
-        if (now - inBandSinceNs >= 100_000_000L)
-            ready = true;
-    }
-
     public double voltageScale() {
-        long now = System.nanoTime();
-        double dt = (now - lastVoltsNs) * 1e-9;
-        if (dt >= 0.1) {
-            double raw = battery.getVoltage();
-            if (raw > 1)
-                volts += (raw - volts) * (1 - Math.exp(-dt));
-            lastVoltsNs = now;
+        double now = getSeconds();
+        double elapsed = now - lastBatteryTime;
+        if (elapsed >= 0.1) {
+            double newVolts = battery.getVoltage();
+            if (newVolts > 1) {
+                volts = volts + (newVolts - volts) * (1 - Math.exp(-elapsed));
+            }
+            lastBatteryTime = now;
         }
-        return Math.max(0.8, Math.min(1.3, Constants.TUNED_AT_VOLTS / volts));
+        return limit(Constants.TUNED_AT_VOLTS / volts, 0.8, 1.3);
     }
 
-    private boolean encoderDead(double velocity) {
-        if (velocity >= 20 || sentPower < 0.3) {
-            noMotionSinceNs = 0;
+    public double getERROR(double targetRpm) {
+        double currentRpm = Math.abs(flywheel.getVelocity()) * 60 / TICKS_PER_REV;
+        return targetRpm - currentRpm;
+    }
+
+    private void setMotorPower(double power) {
+        if (Math.abs(power - currentPower) >= 0.002) {
+            currentPower = power;
+            flywheel.setPower(power);
+        }
+    }
+
+    private void updateReady(double target, double error, boolean encoderDead) {
+        double allowedError = 0.04 * target;
+        if (ready) {
+            allowedError = 0.06 * target;
+        }
+
+        if (encoderDead || Math.abs(error) > allowedError) {
+            ready = false;
+            atSpeed = false;
+        } else {
+            double now = getSeconds();
+            if (!atSpeed) {
+                atSpeed = true;
+                atSpeedStartTime = now;
+            }
+            if (now - atSpeedStartTime >= 0.1) {
+                ready = true;
+            }
+        }
+    }
+
+    private boolean isEncoderDead(double velocity) {
+        if (velocity >= 20 || currentPower < 0.3) {
+            notMoving = false;
             return false;
         }
-        long now = System.nanoTime();
-        if (noMotionSinceNs == 0)
-            noMotionSinceNs = now;
-        return now - noMotionSinceNs >= 500_000_000L;
+        double now = getSeconds();
+        if (!notMoving) {
+            notMoving = true;
+            notMovingStartTime = now;
+        }
+        return now - notMovingStartTime >= 0.5;
     }
 
-    public double getERROR(double TARGET_VELOCITY) {
-        return TARGET_VELOCITY - Math.abs(flywheel.getVelocity()) * 60 / TICKS_PER_REV;
+    private double limit(double value, double min, double max) {
+        if (value < min) {
+            return min;
+        }
+        if (value > max) {
+            return max;
+        }
+        return value;
+    }
+
+    private double getSeconds() {
+        return System.nanoTime() / 1000000000.0;
     }
 }
