@@ -35,5 +35,5 @@ public class Constants {
     public static double[] RED_HIVE1 = {55, 56};
     public static double[] RED_HIVE2 = {55, 88};
 
-    public static double pollenFieldVelocity = 0.0; //please fill in soon
+    public static double pollenFieldVelocity = 100.0; //please fill in soon (INCHES/SECOND)
 }
