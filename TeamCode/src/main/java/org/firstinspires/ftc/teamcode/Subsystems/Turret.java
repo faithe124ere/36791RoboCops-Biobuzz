@@ -61,6 +61,8 @@ public class Turret {
     public void track(double x, double y, double heading, double vx) {
         double relative = getTargetHeading(x, y, vx) - heading;
         relative = relative - 360 * Math.round(relative / 360);
-        TURRET_RIGHT.setPosition(Constants.FORWARD_POSITION_RIGHT_SERVO + 2*(relative)/360);
+        double position = Constants.FORWARD_POSITION_RIGHT_SERVO + 2 * (relative) / 360;
+        position = Math.max(0.0, Math.min(1.0, position));
+        TURRET_RIGHT.setPosition(position);
     }
 }
