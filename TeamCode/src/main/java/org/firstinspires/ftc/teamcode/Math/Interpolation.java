@@ -13,7 +13,7 @@ public class Interpolation {
 
     private final String ALLIANCE;
     private final TreeMap<Double, Double> table = new TreeMap<>();
-    private final TreeMap<Double, Double> counterTable = new TreeMap<>();
+    private static final TreeMap<Double, Double> counterTable = new TreeMap<>();
 
     public Interpolation(String ALLIANCE) {
         this.ALLIANCE = ALLIANCE;
