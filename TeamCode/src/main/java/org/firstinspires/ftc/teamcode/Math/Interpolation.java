@@ -11,7 +11,8 @@ public class Interpolation {
     private static final double TURRET_FORWARD = -1;
 
     private final String ALLIANCE;
-    private final TreeMap<Double, Double> table = new TreeMap<>(Map.of(12.0,2400.0,14.0,2600.0));//add values later with Map.of()
+    private static final TreeMap<Double, Double> table = new TreeMap<>(Map.of(12.0,2400.0,
+            14.0,2600.0));//add values later with Map.of()
     private final TreeMap<Double, Double> counterTable = new TreeMap<>();//add values later with Map.of()
 
 
@@ -19,13 +20,13 @@ public class Interpolation {
     public Interpolation(String ALLIANCE) {
         this.ALLIANCE = ALLIANCE;
 
-        add(35, 2515);
-        add(41, 2350);
-        add(47, 2320);
-        add(53, 2345);
-        add(59, 2395);
-        add(65, 2460);
-        add(77, 2615);
+//        add(35, 2515);
+//        add(41, 2350);
+//        add(47, 2320);
+//        add(53, 2345);
+//        add(59, 2395);
+//        add(65, 2460);
+//        add(77, 2615);
     }
 
     public void add(double input, double output) {

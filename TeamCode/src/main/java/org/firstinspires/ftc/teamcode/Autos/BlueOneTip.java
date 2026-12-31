@@ -64,14 +64,14 @@ public class BlueOneTip extends OpMode {
         Pose tempStart = p.of(84.7,126.8,270);
         follower.setPose(tempStart);
         follower.update();
-        TARGET_VELOCITY_FLYWHEEL = powerControl.getTargetVelocity(follower.pose().x(), follower.pose().y());//interpolation for flywheel
+        TARGET_VELOCITY_FLYWHEEL = powerControl.getTargetVelocity(follower.pose().x(), follower.pose().y(),follower.pose().heading());//interpolation for flywheel
         robot = new Robot(hardwareMap, "BLUE", follower.pose().x(), follower.pose().y(), follower.pose().heading());
 
     }
     @Override
     public void start(){
         robot.flywheel.spin(TARGET_VELOCITY_FLYWHEEL); //change if needed
-        robot.counterrollers.spin(4000); //old tuned value
+        //robot.counterrollers.spin(4000); //old tuned value
         schedule(AutoRoutine());
     }
     @Override
