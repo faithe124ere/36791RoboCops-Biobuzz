@@ -9,8 +9,7 @@ import org.firstinspires.ftc.teamcode.Robot.Robot;
 @TeleOp(name="InterpolationTest", group="Testing")
 public class InterpolationTest extends LinearOpMode
 {
-    private double[] distances = {35, 41, 47, 53, 59, 65, 77};
-    private double rpmChange = 0;
+    private double[] distances = {7.6, 15, 25, 30, 35};
     private Robot robot;
 
     @Override
@@ -27,42 +26,50 @@ public class InterpolationTest extends LinearOpMode
 
         while (opModeIsActive())
         {
-            if (gamepad1.dpadUpWasPressed())
-            {
-                changeTable(25);
-            }
-            if (gamepad1.dpadDownWasPressed())
-            {
-                changeTable(-25);
-            }
-
             robot.teleOpController(gamepad1);
 
             double x = robot.drivetrain.getX();
             double y = robot.drivetrain.getY();
             double heading = Math.toRadians(robot.drivetrain.getHeading());
             double distance = robot.interpolation.getDistToHive(x, y, heading);
+            double spot = getClosestSpot(distance);
+
+            if (gamepad1.dpadUpWasPressed())
+            {
+                robot.interpolation.add(spot, robot.interpolation.get(spot) + 25);
+            }
+            if (gamepad1.dpadDownWasPressed())
+            {
+                robot.interpolation.add(spot, robot.interpolation.get(spot) - 25);
+            }
+
             double targetRpm = robot.interpolation.get(distance);
             double actualRpm = targetRpm - robot.flywheel.getERROR(targetRpm);
 
             telemetry.addData("Distance", "%.1f", distance);
             telemetry.addData("Target rpm", "%.0f", targetRpm);
             telemetry.addData("Actual rpm", "%.0f", actualRpm);
-            telemetry.addData("Rpm change", "%.0f", rpmChange);
             telemetry.addData("Flywheel ready", robot.flywheel.ready());
             telemetry.addData("Turret settled", robot.turret.settled());
             telemetry.addData("Position", "%.1f, %.1f", x, y);
+            for (double savedSpot : distances)
+            {
+                telemetry.addData("Saved rpm at " + savedSpot, "%.0f", robot.interpolation.get(savedSpot));
+            }
             telemetry.update();
         }
     }
 
-    private void changeTable(double amount)
+    private double getClosestSpot(double distance)
     {
-        for (double distance : distances)
+        double closest = distances[0];
+        for (double spot : distances)
         {
-            double oldRpm = robot.interpolation.get(distance);
-            robot.interpolation.add(distance, oldRpm + amount);
+            if (Math.abs(spot - distance) < Math.abs(closest - distance))
+            {
+                closest = spot;
+            }
         }
-        rpmChange = rpmChange + amount;
+        return closest;
     }
 }
