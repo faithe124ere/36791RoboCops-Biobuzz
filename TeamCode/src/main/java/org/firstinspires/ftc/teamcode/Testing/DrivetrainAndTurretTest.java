@@ -30,13 +30,13 @@ public class DrivetrainAndTurretTest extends LinearOpMode {
                     -gamepad1.right_stick_x,
                     drivetrain.follower.pose().heading() + Math.toRadians(180) //(comment this out if on red side)
             );
-            turret.track(drivetrain.getX(), drivetrain.getY(), drivetrain.getHeading());
+            turret.track(drivetrain.getX(), drivetrain.getY(), drivetrain.getHeading(), drivetrain.follower.velocity().vx, drivetrain.follower.velocity().vy);
 
             telemetry.addData("x", drivetrain.getX());
             telemetry.addData("y", drivetrain.getY());
             telemetry.addData("hdg", drivetrain.getHeading());
 
-            telemetry.addData("target hdg", turret.getTargetHeading(drivetrain.getX(), drivetrain.getY()));
+            telemetry.addData("target hdg", turret.getTargetHeading(drivetrain.getX(), drivetrain.getY(), drivetrain.follower.velocity().vx, drivetrain.follower.velocity().vy));
 
             telemetry.update();
 

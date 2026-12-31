@@ -57,7 +57,7 @@ public class TeleOpBase extends LinearOpMode {
             telemetry.addData("robot y coord", follower.pose().y());
             telemetry.addData("robot hdg", follower.pose().heading());
             //turret tracking with current position
-            robot.turret.track(follower.pose().x(), follower.pose().y(), follower.pose().heading());
+            robot.turret.track(follower.pose().x(), follower.pose().y(), Math.toDegrees(follower.pose().heading()), follower.velocity().vx, follower.velocity().vy);
 
             //update the robot's field heading input for driver centric
             if(RobotMidMatchInfo.alliance.equals("Blue"))

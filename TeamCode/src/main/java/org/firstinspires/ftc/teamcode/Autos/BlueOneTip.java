@@ -1,8 +1,11 @@
 package org.firstinspires.ftc.teamcode.Autos;
+
 import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.commands.Commands.waitUntil;
+import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -19,14 +22,14 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import org.firstinspires.ftc.teamcode.Autos.AutoPaths;
 import org.firstinspires.ftc.teamcode.Autos.AutoCommands;
 import org.firstinspires.ftc.teamcode.Math.Interpolation;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.Robot.Robot;
 import org.firstinspires.ftc.teamcode.Robot.RobotMidMatchInfo;
 
 import java.util.List;
 
 @Autonomous(name="Blue Auto", group = "Auto")
-public class BlueOneTip extends OpMode {
+public class BlueOneTip extends OpMode
+{
     AutoPaths autoPaths;
     Follower follower;
     PoseFactory p;
@@ -36,11 +39,12 @@ public class BlueOneTip extends OpMode {
     double TARGET_VELOCITY_FLYWHEEL;
     Interpolation powerControl;
 
-
-    private Command AutoRoutine(){
+    private Command AutoRoutine()
+    {
         return sequential(
+                race(waitUntil(() -> robot.flywheel.ready() && robot.turret.settled()), waitMs(2000)),
                 autoCommands.shoot(),
-                waitMs(400),
+                waitMs(1500),
                 instant(() -> robot.stopper.close()),
                 instant(() -> robot.intake.stop()),
                 follow(follower, autoPaths.blueParkFromScore())
@@ -48,35 +52,38 @@ public class BlueOneTip extends OpMode {
     }
 
     @Override
-    public void init(){
-
-
-
+    public void init()
+    {
         List<LynxModule> allHubs = hardwareMap.getAll(LynxModule.class);
-        for (LynxModule hub : allHubs) {
+        for (LynxModule hub : allHubs)
+        {
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
         }
 
-
+        Scheduler.reset();
         powerControl = new Interpolation("BLUE");
-        follower = Constants.create(hardwareMap);
+        robot = new Robot(hardwareMap, "BLUE", 84.7, 126.8, 270);
+        follower = robot.drivetrain.follower;
         p = PoseFactory.degrees();
-        Pose tempStart = p.of(84.7,126.8,270);
-        follower.setPose(tempStart);
         follower.update();
-        TARGET_VELOCITY_FLYWHEEL = powerControl.getTargetVelocity(follower.pose().x(), follower.pose().y(),follower.pose().heading());//interpolation for flywheel
-        robot = new Robot(hardwareMap, "BLUE", follower.pose().x(), follower.pose().y(), follower.pose().heading());
-
+        TARGET_VELOCITY_FLYWHEEL = powerControl.getTargetVelocity(84.7, 126.8, Math.toRadians(270));
+        autoPaths = new AutoPaths(follower, p);
+        autoCommands = new AutoCommands(robot, follower);
+        RobotMidMatchInfo.alliance = "BLUE";
     }
+
     @Override
-    public void start(){
-        robot.flywheel.spin(TARGET_VELOCITY_FLYWHEEL); //change if needed
-        //robot.counterrollers.spin(4000); //old tuned value
+    public void start()
+    {
         schedule(AutoRoutine());
     }
-    @Override
-    public void loop(){
 
+    @Override
+    public void loop()
+    {
+        robot.turret.track(follower.pose().x(), follower.pose().y(), Math.toDegrees(follower.pose().heading()), follower.velocity().vx, follower.velocity().vy);
+        robot.flywheel.spin(TARGET_VELOCITY_FLYWHEEL);
+        robot.counterrollers.run(robot.flywheel.voltageScale());
 
         telemetry.addData("X", follower.pose().x());
         telemetry.addData("Y", follower.pose().y());
@@ -89,5 +96,4 @@ public class BlueOneTip extends OpMode {
         follower.update();
         telemetry.update();
     }
-
 }
