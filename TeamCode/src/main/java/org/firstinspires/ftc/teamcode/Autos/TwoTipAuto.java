@@ -25,7 +25,6 @@ public abstract class TwoTipAuto extends OpMode
 {
     private final String ALLIANCE;
     private final PoseFactory poseFactory = PoseFactory.degrees();
-
     private Robot robot;
     private Follower follower;
     private AutoCommands autoCommands;
@@ -149,7 +148,6 @@ public abstract class TwoTipAuto extends OpMode
     {
         return race(follow(follower, path), waitMs(maxSeconds * 1000));
     }
-
     private Command setStatus(String text)
     {
         return instant(() -> status = text);
