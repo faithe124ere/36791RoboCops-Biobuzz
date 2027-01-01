@@ -56,7 +56,7 @@ public class RedOneTip extends OpMode {
         follower = robot.drivetrain.follower;
         p = PoseFactory.degrees();
         follower.update();
-        TARGET_VELOCITY_FLYWHEEL = powerControl.getTargetVelocity(56.4, 8.5, Math.toRadians(90));
+        TARGET_VELOCITY_FLYWHEEL = powerControl.getTargetVelocity(follower.pose().x(), follower.pose().y(), Math.toRadians(follower.pose().heading()));
         autoPaths = new AutoPaths(follower, p);
         autoCommands = new AutoCommands(robot, follower);
         RobotMidMatchInfo.alliance = "RED";
