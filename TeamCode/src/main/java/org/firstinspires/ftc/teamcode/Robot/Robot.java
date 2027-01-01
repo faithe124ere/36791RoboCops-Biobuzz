@@ -25,6 +25,7 @@ public class Robot
     public Counterrollers counterrollers;
     public Interpolation interpolation;
     private double fieldCentricOffset;
+    private boolean fieldCentric = false;
     private boolean shooting = false;
     private boolean feeding = false;
     private long phaseStartNs;
@@ -47,12 +48,20 @@ public class Robot
 
     public void teleOpController(Gamepad gamepad1)
     {
-        DrivePowers powers = ManualDrive.fieldCentric(
+        DrivePowers powers = new DrivePowers(
                 -gamepad1.left_stick_y,
                 -gamepad1.left_stick_x,
-                -gamepad1.right_stick_x,
-                drivetrain.follower.pose().heading() + fieldCentricOffset
+                -gamepad1.right_stick_x
         );
+
+        if (gamepad1.yWasPressed())
+        {
+            fieldCentric = !fieldCentric;
+            gamepad1.rumble(200);
+        }
+
+        if (fieldCentric)
+            powers = ManualDrive.fieldCentric(powers, drivetrain.follower.pose().heading() + fieldCentricOffset);
 
         ManualDrive.driveOrHold(drivetrain.follower, powers);
         drivetrain.updateFollower();
