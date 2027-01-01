@@ -62,11 +62,11 @@ public class BlueOneTip extends OpMode
 
         Scheduler.reset();
         powerControl = new Interpolation("BLUE");
-        robot = new Robot(hardwareMap, "BLUE", 84.7, 126.8, 270);
+        robot = new Robot(hardwareMap, "BLUE", 84.7,133.3,270);
         follower = robot.drivetrain.follower;
         p = PoseFactory.degrees();
         follower.update();
-        TARGET_VELOCITY_FLYWHEEL = powerControl.getTargetVelocity(84.7, 126.8, Math.toRadians(270));
+        TARGET_VELOCITY_FLYWHEEL = powerControl.getTargetVelocity(84.7, 133.3, Math.toRadians(270));
         autoPaths = new AutoPaths(follower, p);
         autoCommands = new AutoCommands(robot, follower);
         RobotMidMatchInfo.alliance = "BLUE";
@@ -84,16 +84,17 @@ public class BlueOneTip extends OpMode
         robot.turret.track(follower.pose().x(), follower.pose().y(), Math.toDegrees(follower.pose().heading()), follower.velocity().vx, follower.velocity().vy);
         robot.flywheel.spin(TARGET_VELOCITY_FLYWHEEL);
         robot.counterrollers.run(robot.flywheel.voltageScale());
-
+        RobotMidMatchInfo.autoWasCompleted = false;
         telemetry.addData("X", follower.pose().x());
         telemetry.addData("Y", follower.pose().y());
         telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
         telemetry.addData("Follower Mode", follower.mode());
         currentPose = new Pose(follower.pose().x(),follower.pose().y(),follower.pose().heading());
         RobotMidMatchInfo.currentPose = currentPose;
-        RobotMidMatchInfo.autoWasCompleted =  true;
+
         Scheduler.execute();
         follower.update();
         telemetry.update();
+        RobotMidMatchInfo.autoWasCompleted =  true;
     }
 }
