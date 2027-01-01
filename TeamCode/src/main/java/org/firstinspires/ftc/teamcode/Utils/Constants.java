@@ -21,13 +21,13 @@ public class Constants {
     public static double kV = 0.000347;
     public static double kP = 0.0025;
     public static double TUNED_AT_VOLTS = 12.95;
-    public static double counterPower = 0.7;
+    public static double counterRpm = 3650;
 
     public static double INTAKE_LEAD_SECONDS = 0.15;
     public static double READY_MAX_WAIT_SECONDS = 1.0;
 
     public static double ckS = 0.0653;
-    public static double ckV = 0.000150350323232;
+    public static double ckV = 0.000174;
     public static double ckP = 0.0005;
 
     public static double[] BLUE_HIVE1 = {89, 56};

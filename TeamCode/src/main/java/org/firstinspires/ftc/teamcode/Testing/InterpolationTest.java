@@ -12,7 +12,7 @@ public class InterpolationTest extends LinearOpMode
 {
     private static final double MIDDLE_OFFSET = 3.6;
     private static final double RPM_STEP = 25;
-    private static final double COUNTER_STEP = 0.02;
+    private static final double COUNTER_STEP = 100;
 
     private double[] distances = {7.6, 15, 25, 30, 35};
     private double[] startingRpms = {3200, 3200, 2405, 2335, 2350};
@@ -21,7 +21,7 @@ public class InterpolationTest extends LinearOpMode
     @Override
     public void runOpMode()
     {
-        double startingCounterPower = Constants.counterPower;
+        double startingCounterRpm = Constants.counterRpm;
         robot = new Robot(hardwareMap, "RED", 56, 8, 90);
 
         for (int i = 0; i < distances.length; i++)
@@ -58,11 +58,11 @@ public class InterpolationTest extends LinearOpMode
 
             if (gamepad1.dpadRightWasPressed())
             {
-                Constants.counterPower = Math.min(1, Constants.counterPower + COUNTER_STEP);
+                Constants.counterRpm = Math.min(5000, Constants.counterRpm + COUNTER_STEP);
             }
             if (gamepad1.dpadLeftWasPressed())
             {
-                Constants.counterPower = Math.max(0, Constants.counterPower - COUNTER_STEP);
+                Constants.counterRpm = Math.max(0, Constants.counterRpm - COUNTER_STEP);
             }
 
             double targetRpm = robot.interpolation.get(codeDistance);
@@ -71,7 +71,8 @@ public class InterpolationTest extends LinearOpMode
             telemetry.addData("Distance", "%.1f", distance);
             telemetry.addData("Target rpm", "%.0f", targetRpm);
             telemetry.addData("Actual rpm", "%.0f", actualRpm);
-            telemetry.addData("Counter power", "%.2f", Constants.counterPower);
+            telemetry.addData("Counter target rpm", "%.0f", Constants.counterRpm);
+            telemetry.addData("Counter actual rpm", "%.0f", robot.counterrollers.getRpm());
             telemetry.addData("Flywheel ready", robot.flywheel.ready());
             telemetry.addData("Turret settled", robot.turret.settled());
             telemetry.addData("Position", "%.1f, %.1f", x, y);
@@ -82,7 +83,7 @@ public class InterpolationTest extends LinearOpMode
             telemetry.update();
         }
 
-        Constants.counterPower = startingCounterPower;
+        Constants.counterRpm = startingCounterRpm;
     }
 
     private double getClosestSpot(double distance)
