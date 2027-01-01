@@ -9,13 +9,22 @@ import org.firstinspires.ftc.teamcode.Robot.Robot;
 @TeleOp(name="InterpolationTest", group="Testing")
 public class InterpolationTest extends LinearOpMode
 {
+    private static final double MIDDLE_OFFSET = 3.6;
+    private static final double RPM_STEP = 20;
+
     private double[] distances = {7.6, 15, 25, 30, 35};
+    private double[] startingRpms = {3200, 3200, 2405, 2335, 2330};
     private Robot robot;
 
     @Override
     public void runOpMode()
     {
         robot = new Robot(hardwareMap, "RED", 56, 8, 90);
+
+        for (int i = 0; i < distances.length; i++)
+        {
+            robot.interpolation.add(distances[i] + MIDDLE_OFFSET, startingRpms[i]);
+        }
 
         for (LynxModule hub : hardwareMap.getAll(LynxModule.class))
         {
@@ -31,19 +40,20 @@ public class InterpolationTest extends LinearOpMode
             double x = robot.drivetrain.getX();
             double y = robot.drivetrain.getY();
             double heading = Math.toRadians(robot.drivetrain.getHeading());
-            double distance = robot.interpolation.getDistToHive(x, y, heading);
-            double spot = getClosestSpot(distance);
+            double codeDistance = robot.interpolation.getDistToHive(x, y, heading);
+            double distance = codeDistance - MIDDLE_OFFSET;
+            double spot = getClosestSpot(distance) + MIDDLE_OFFSET;
 
             if (gamepad1.dpadUpWasPressed())
             {
-                robot.interpolation.add(spot, robot.interpolation.get(spot) + 25);
+                robot.interpolation.add(spot, robot.interpolation.get(spot) + RPM_STEP);
             }
             if (gamepad1.dpadDownWasPressed())
             {
-                robot.interpolation.add(spot, robot.interpolation.get(spot) - 25);
+                robot.interpolation.add(spot, robot.interpolation.get(spot) - RPM_STEP);
             }
 
-            double targetRpm = robot.interpolation.get(distance);
+            double targetRpm = robot.interpolation.get(codeDistance);
             double actualRpm = targetRpm - robot.flywheel.getERROR(targetRpm);
 
             telemetry.addData("Distance", "%.1f", distance);
@@ -54,7 +64,7 @@ public class InterpolationTest extends LinearOpMode
             telemetry.addData("Position", "%.1f, %.1f", x, y);
             for (double savedSpot : distances)
             {
-                telemetry.addData("Saved rpm at " + savedSpot, "%.0f", robot.interpolation.get(savedSpot));
+                telemetry.addData("Saved rpm at " + savedSpot, "%.0f", robot.interpolation.get(savedSpot + MIDDLE_OFFSET));
             }
             telemetry.update();
         }
