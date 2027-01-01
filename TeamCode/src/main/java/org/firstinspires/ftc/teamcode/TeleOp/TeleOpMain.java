@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.TeleOp;
 
 import com.qualcomm.hardware.lynx.LynxModule;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -9,7 +10,7 @@ import org.firstinspires.ftc.teamcode.Robot.RobotMidMatchInfo;
 
 import java.util.List;
 
-@TeleOp(name="TeleOpMain", group="Teleop")
+@Disabled
 public class TeleOpMain extends LinearOpMode {
     Robot robot;
     String ALLIANCE = RobotMidMatchInfo.alliance;
