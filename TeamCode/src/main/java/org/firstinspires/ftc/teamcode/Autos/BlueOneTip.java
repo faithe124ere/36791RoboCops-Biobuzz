@@ -62,11 +62,11 @@ public class BlueOneTip extends OpMode
 
         Scheduler.reset();
         powerControl = new Interpolation("BLUE");
-        robot = new Robot(hardwareMap, "BLUE", 84.7,133.3,270);
+        robot = new Robot(hardwareMap, "BLUE", 84.7,133.3,270); //follower.pose().x(), follower.pose().y(), follower.pose().heading()
         follower = robot.drivetrain.follower;
         p = PoseFactory.degrees();
         follower.update();
-        TARGET_VELOCITY_FLYWHEEL = powerControl.getTargetVelocity(84.7, 133.3, Math.toRadians(270));
+        TARGET_VELOCITY_FLYWHEEL = powerControl.getTargetVelocity(follower.pose().x(), follower.pose().y(), Math.toRadians(follower.pose().heading()));
         autoPaths = new AutoPaths(follower, p);
         autoCommands = new AutoCommands(robot, follower);
         RobotMidMatchInfo.alliance = "BLUE";
