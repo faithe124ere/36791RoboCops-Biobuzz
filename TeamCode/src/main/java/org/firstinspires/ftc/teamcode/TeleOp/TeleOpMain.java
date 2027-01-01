@@ -10,7 +10,7 @@ import org.firstinspires.ftc.teamcode.Robot.RobotMidMatchInfo;
 
 import java.util.List;
 
-@Disabled
+@TeleOp(name="TeleOpMain", group="Teleop")
 public class TeleOpMain extends LinearOpMode {
     Robot robot;
     String ALLIANCE = RobotMidMatchInfo.alliance;
