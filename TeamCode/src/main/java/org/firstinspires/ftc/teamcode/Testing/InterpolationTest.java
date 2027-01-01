@@ -15,7 +15,7 @@ public class InterpolationTest extends LinearOpMode
     private static final double COUNTER_STEP = 0.02;
 
     private double[] distances = {7.6, 15, 25, 30, 35};
-    private double[] startingRpms = {3200, 3200, 2405, 2335, 2330};
+    private double[] startingRpms = {3200, 3200, 2405, 2335, 2350};
     private Robot robot;
 
     @Override
