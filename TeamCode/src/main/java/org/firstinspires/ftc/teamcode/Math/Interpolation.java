@@ -9,7 +9,7 @@ public class Interpolation {
     private static final double NEAR_OPENING_Y = 56;
     private static final double FAR_OPENING_Y = 88;
     private static final double TURRET_FORWARD = -1;
-    private static final double FRONT_BAR_FROM_TURRET = 10.4;
+    private static final double DISTANCE_OFFSET = 14.0;
 
     private final String ALLIANCE;
     private final TreeMap<Double, Double> table = new TreeMap<>();
@@ -18,11 +18,14 @@ public class Interpolation {
     public Interpolation(String ALLIANCE) {
         this.ALLIANCE = ALLIANCE;
 
-        add(7.6, 2500);
-        add(15, 2500);
-        add(25, 2505);
-        add(30, 2365);
-        add(35, 2330);
+        add(20, 3040);
+        add(25, 2455);
+        add(30, 2245);
+        add(35, 2165);
+        add(40, 2135);
+        add(45, 2135);
+        add(50, 2155);
+        add(65, 2265);
     }
 
     public void add(double input, double output) {
@@ -58,7 +61,7 @@ public class Interpolation {
         double turretY = y + TURRET_FORWARD * Math.sin(heading);
         double openingX = ALLIANCE.equals("BLUE") ? BLUE_OPENING_X : RED_OPENING_X;
         double openingY = y <= 72 ? NEAR_OPENING_Y : FAR_OPENING_Y;
-        return Math.hypot(openingX - turretX, openingY - turretY) - FRONT_BAR_FROM_TURRET;
+        return Math.hypot(openingX - turretX, openingY - turretY) - DISTANCE_OFFSET;
     }
 
     public double getTargetVelocity(double x, double y, double heading) {
